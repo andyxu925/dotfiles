@@ -14,6 +14,31 @@ vim.o.wrap = false
 
 vim.cmd.colorscheme("retrobox")
 
+vim.api.nvim_create_autocmd("PackChanged", {
+	callback = function(ev)
+		local name, kind = ev.data.spec.name, ev.data.kind
+		if name == "nvim-treesitter" and kind == "update" then
+			if not ev.data.active then
+				vim.cmd.packadd("nvim-treesitter")
+			end
+			vim.cmd("TSUpdate")
+		end
+	end,
+})
+
+vim.pack.add({
+	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
+})
+
+require("nvim-treesitter").install({ "python", "systemverilog" })
+
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = { "python", "systemverilog" },
+	callback = function()
+		vim.treesitter.start()
+	end,
+})
+
 vim.diagnostic.config({
 	update_in_insert = true,
 	virtual_text = true,
@@ -28,9 +53,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
 	end,
 })
 
-vim.lsp.config("slang", {
-	cmd = { "slang-server" },
-	filetypes = { "systemverilog" },
+vim.lsp.config("ty", {
+	cmd = { "ty", "server" },
+	filetypes = { "python" },
 	root_markers = { ".git" },
 })
 
@@ -40,9 +65,9 @@ vim.lsp.config("ruff", {
 	root_markers = { ".git" },
 })
 
-vim.lsp.config("ty", {
-	cmd = { "ty", "server" },
-	filetypes = { "python" },
+vim.lsp.config("slang", {
+	cmd = { "slang-server" },
+	filetypes = { "systemverilog" },
 	root_markers = { ".git" },
 })
 
@@ -52,4 +77,4 @@ vim.lsp.config("verible", {
 	root_markers = { ".git" },
 })
 
-vim.lsp.enable({ "slang", "ty", "ruff", "verible" })
+vim.lsp.enable({ "ty", "ruff", "slang", "verible" })
