@@ -1,6 +1,8 @@
 vim.o.autocomplete = true
 vim.o.completeopt = "menuone,noselect,popup"
+vim.o.cursorline = true
 vim.o.expandtab = true
+vim.o.guicursor = vim.o.guicursor .. ",a:Cursor"
 vim.o.list = true
 vim.o.listchars = "tab:│ ,space:·"
 vim.o.number = true
@@ -9,10 +11,11 @@ vim.o.relativenumber = true
 vim.o.shiftwidth = 2
 vim.o.signcolumn = "yes"
 vim.o.tabstop = 2
+vim.o.termguicolors = true
 vim.o.winborder = "rounded"
 vim.o.wrap = false
 
-vim.cmd.colorscheme("retrobox")
+vim.cmd.colorscheme("noraneko")
 
 vim.api.nvim_create_autocmd("PackChanged", {
 	callback = function(ev)
